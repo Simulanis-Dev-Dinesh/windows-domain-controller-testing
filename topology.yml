@@ -1,0 +1,39 @@
+---
+name: mcte-windows-domain-controller-test
+
+hosts:
+  - name: windows-domain-controller
+    base_box:
+      image: Windows-DomainController
+      mgmt_user: Administrator
+    flavor: mcte.domain-controller
+
+routers:
+  - name: edge
+    base_box:
+      image: debian-12-x86_64
+      mgmt_user: debian
+    flavor: standard.small
+
+wan:
+  name: wan
+  cidr: 100.64.43.0/24
+
+networks:
+  - name: lan
+    cidr: 10.50.43.0/24
+
+net_mappings:
+  - host: windows-domain-controller
+    network: lan
+    ip: 10.50.43.10
+
+router_mappings:
+  - router: edge
+    network: lan
+    ip: 10.50.43.1
+
+groups:
+  - name: mcte-windows
+    nodes:
+      - windows-domain-controller
